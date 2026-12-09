@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from hypothesis import given, settings
 from hypothesis import strategies as st
+
 from keystone_org.bridges import analyze_weak_ties_and_gravity
 from keystone_org.delegate import kl_divergence, shannon_entropy
 from keystone_org.opportunity import allocate_opportunity_cost

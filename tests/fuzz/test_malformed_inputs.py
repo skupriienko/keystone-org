@@ -8,6 +8,7 @@ import math
 
 from hypothesis import given, settings
 from hypothesis import strategies as st
+
 from keystone_org.bridges import analyze_weak_ties_and_gravity
 from keystone_org.delegate import route_delegations
 from keystone_org.mcp_server import handle_jsonrpc_message, serve_stdio
