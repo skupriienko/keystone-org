@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "keystone-org"
+version = "1.0.0"
+description = "Ecological keystone trophic-cascade simulator, weak-tie bridge finder, entropy delegation router, and axiomatic org analyzer."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [
+  { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" },
+]
+keywords = ["organization", "graph", "keystone", "trophic-cascade", "weak-ties", "delegation", "mcp"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Rust",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8.0", "pytest-cov>=5.0", "hypothesis>=6.100"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "hypothesis>=6.100", "ruff>=0.6.0", "mypy>=1.11.0", "bandit>=1.7.9", "mutmut>=2.5.0"]
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/keystone-org"
+Repository = "https://github.com/skupriienko/keystone-org"
+Documentation = "https://github.com/skupriienko/keystone-org/tree/main/docs"
+Issues = "https://github.com/skupriienko/keystone-org/issues"
+
+[project.scripts]
+keystone-org = "keystone_org.cli:main"
+keystone-org-mcp = "keystone_org.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+keystone_org = ["py.typed", "rust_core/py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/keystone_org/"]
+tests_dir = "tests/unit/"
+runner = "pytest -q"
