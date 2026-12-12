@@ -19,7 +19,7 @@ from .models import (
 from .opportunity import allocate_opportunity_cost
 from .rust_core import find_worker_binary, simulate_trophic_cascade
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "AxiomReport",

@@ -12,3 +12,7 @@ htmlcov/
 rust/target/
 mutants/
 .mutmut-cache
+
+target/
+.venv/
+venv/

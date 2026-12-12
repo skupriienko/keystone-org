@@ -167,7 +167,7 @@ def handle_jsonrpc_message(
             "result": {
                 "protocolVersion": PROTOCOL_VERSION,
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "keystone-org-mcp", "version": "1.0.0"},
+                "serverInfo": {"name": "keystone-org-mcp", "version": "1.0.1"},
             },
         }
 
