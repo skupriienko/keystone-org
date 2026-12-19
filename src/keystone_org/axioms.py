@@ -63,9 +63,7 @@ def check_axioms(
                 offending_entities=sorted(teams),
             )
         )
-        remediations.append(
-            "Establish lightweight cross-team liaisons or shared review rotations."
-        )
+        remediations.append("Establish lightweight cross-team liaisons or shared review rotations.")
 
     # Axiom 3: Organizational Gravity deficit bound
     checked += 1

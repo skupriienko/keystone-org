@@ -68,9 +68,7 @@ def allocate_opportunity_cost(
 
         opp, direct, chosen_agent, chosen_task = best_choice
         # Comparative advantage margin vs second-best available agent on this task
-        peer_opps = sorted(
-            opp_matrix[a][chosen_task] for a in clean_agents if a != chosen_agent
-        )
+        peer_opps = sorted(opp_matrix[a][chosen_task] for a in clean_agents if a != chosen_agent)
         margin = (peer_opps[0] - opp) if peer_opps else 0.0
 
         assignments.append(

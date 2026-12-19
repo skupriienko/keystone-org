@@ -108,9 +108,7 @@ def analyze_weak_ties_and_gravity(
         p_i = props[nid]
         burt_c = 0.0
         for j, p_ij in p_i.items():
-            indirect = sum(
-                p_iq * props[q].get(j, 0.0) for q, p_iq in p_i.items() if q != j
-            )
+            indirect = sum(p_iq * props[q].get(j, 0.0) for q, p_iq in p_i.items() if q != j)
             term = p_ij + indirect
             burt_c += term * term
 
@@ -153,9 +151,7 @@ def analyze_weak_ties_and_gravity(
             )
         )
 
-    actor_scores.sort(
-        key=lambda a: (-a.structural_hole_score, -a.cross_team_edges, a.node_id)
-    )
+    actor_scores.sort(key=lambda a: (-a.structural_hole_score, -a.cross_team_edges, a.node_id))
     weak_tie_bridges.sort(key=lambda b: (float(b["normalized_tie"]), b["u"], b["v"]))
     all_deficits = [float(p["gravity_deficit"]) for p in gravity_pairs]
     mean_total_deficit = sum(all_deficits) / len(all_deficits) if all_deficits else 0.0
