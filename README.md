@@ -2,7 +2,7 @@
 
 `keystone-org` detects hidden organizational and dependency-graph fragility before a single person, service, or skill becomes a catastrophic bottleneck. It pairs a Pure Safe Rust trophic-cascade simulator with zero-dependency Python analyzers for weak-tie brokerage, organizational gravity, entropy-based task delegation, Ricardo opportunity-cost allocation, and axiomatic consistency checking.
 
-## User & Customer Pain Points Solved
+## The Problem Hidden Org & Dependency Fragility
 
 - **Hidden Single Points of Failure:** Conventional headcount or line-count metrics miss low-footprint maintainers and core services whose removal triggers cascading collapse. Paine trophic-cascade simulation quantifies downstream collapse ratio relative to footprint.
 - **Siloed Teams & Missed Weak Ties:** Strong intra-team bonds hide cross-team isolation. Burt structural-hole constraint and Granovetter weak-tie detection surface fragile bridges alongside Organizational Gravity deficits.
@@ -17,6 +17,8 @@ cargo build --release --manifest-path rust/Cargo.toml
 ```
 
 ## Quickstart
+
+Deterministic `keystone-org` workflows and examples for **Quickstart** are documented below.
 
 ### Python SDK
 
@@ -45,6 +47,17 @@ keystone-org mcp
 
 Run `keystone-org-mcp` over Stdio JSON-RPC 2.0 (`MAX_MCP_CHARS=8000`) to expose 6 tools:
 `keystone_trophic_scan`, `keystone_weak_ties`, `keystone_delegate_tasks`, `keystone_opportunity_cost`, `keystone_check_axioms`, and `keystone_report`.
+
+## Competitive Comparison Matrix
+
+| Capability | `keystone-org` | Org Charts / HRIS | Graph DBs (Neo4j) |
+| :--- | :--- | :--- | :--- |
+| Trophic-cascade keystone scan | Yes (Pure Safe Rust) | No | Custom Cypher |
+| Weak-tie & structural-hole brokerage | Yes | No | Heavy setup |
+| Ricardo opportunity-cost delegation | Yes | No | No |
+| Zero-dependency in-memory MCP | Yes (`keystone-org-mcp`) | No | Server required |
+
+See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## When NOT to Use
 
