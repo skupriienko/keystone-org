@@ -3,7 +3,7 @@
 ## Overview
 `keystone-org` is a zero-runtime-dependency Python + Pure Safe Rust library, CLI, and Stdio JSON-RPC 2.0 MCP server for analyzing organizational and software-system fragility, cross-team brokerage, task delegation, and structural consistency.
 
-## Composed BWI Mechanisms
+## Composed Mechanisms
 1. **#37 Paine Ecological Keystone (Trophic-Cascade Simulator):**
    - Implemented in Pure Safe Rust (`#![forbid(unsafe_code)]`) with a 1:1 Python fallback.
    - Removes each node `i` from a directed dependency graph (`source` depends on `target` with `weight > 0`).

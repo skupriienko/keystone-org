@@ -1,4 +1,4 @@
-"""Unified Keystone-Org engine composing all 6 BWI capabilities."""
+"""Unified Keystone-Org engine composing all 6 core capabilities."""
 
 from __future__ import annotations
 
