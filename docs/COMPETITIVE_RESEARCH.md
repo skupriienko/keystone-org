@@ -1,90 +1,130 @@
-# Competitive Research: `keystone-org`
+# Competitive Research: keystone-org
 
-## Executive Summary
+**Document Type:** Socio-Technical Graph Analysis & Organizational Fragility Ecosystem  
+**Target System:** `keystone-org` — zero-dependency Python (`>=3.11`) + Pure Safe Rust analyzer combining Paine trophic-cascade keystone scanning, Granovetter weak-tie / Burt structural-hole brokerage, Shannon/KL delegation routing, Ricardo opportunity-cost allocation, and axiomatic policy checking.
 
-Teams adopting automated verification and structured diagnostics face a recurring trade-off between heavyweight SaaS/cloud platforms, brittle ad-hoc scripts, and non-deterministic LLM prompts. `keystone-org` fills the **local-first, zero-egress, deterministic CLI + Python API + Stdio MCP** niche so engineers can run repeatable checks inside CI/CD pipelines and AI agent workflows with zero vendor lock-in.
+---
 
-## Key Research Findings (Cited)
+## 1. Executive Summary
 
-1. **Zero-toolchain CLI distribution accelerates adoption.** Projects like `astral-sh/uv` and `astral-sh/ruff` prove that fast, self-contained local CLIs with drop-in ergonomics dramatically outperform multi-service developer tools ([astral-sh/uv](https://github.com/astral-sh/uv), [astral-sh/ruff](https://github.com/astral-sh/ruff)).
-2. **Rust core + Python interface sets the performance benchmark.** `PyO3/pyo3` and `pydantic/pydantic-core` demonstrate that pairing safe native acceleration with typed Python APIs preserves developer ergonomics while eliminating runtime bloat ([PyO3/pyo3](https://github.com/PyO3/pyo3), [pydantic/pydantic-core](https://github.com/pydantic/pydantic-core)).
-3. **Model Context Protocol (MCP) is the standard agent tool layer.** Official Python SDK patterns (`modelcontextprotocol/python-sdk` and FastMCP) establish Stdio JSON-RPC 2.0 as the lowest-friction integration surface for local AI coding agents ([modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk), [FastMCP](https://gofastmcp.com/)).
-4. **Deterministic gates outperform raw LLM scoring in CI.** Unlike stochastic prompt-based checks, stateful and deterministic graph/rule engines (`langchain-ai/langgraph` orchestration philosophy) provide repeatable audit trails and predictable exit codes ([langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)).
-5. **Reader-first documentation lowers onboarding time.** Top-starred repositories follow `standard-readme` structure with concise value propositions, badges, and copy-pasteable quickstarts ([standard-readme](https://github.com/standard-readme/standard-readme), [badges/shields](https://github.com/badges/shields)).
+Organizational and service-dependency fragility often hides in plain sight: a single low-footprint maintainer or internal library whose removal triggers a disproportionate cascading collapse. General graph libraries and databases—**NetworkX**, **Neo4j**, **`criticalpath`**, and qualitative frameworks like **Team Topologies**—each solve one piece of the puzzle (graph primitives, billion-edge persistence, CPM scheduling, or team archetypes).
 
-## Competitor Profiles
+`keystone-org` fills the **zero-dependency, domain-specialized fragility & delegation** wedge: unifying ecological trophic-cascade keystone simulation (in Pure Safe Rust), weak-tie brokerage, Ricardo comparative-advantage allocation, and axiomatic policy checks inside a single CLI and 6-tool Stdio MCP server (`MAX_MCP_CHARS=8000`).
 
-### 1. Generic Cloud LLM APIs & Prompt Wrappers
-- **Strengths:** Broad natural-language flexibility and zero domain modeling upfront.
-- **Limitations:** Non-deterministic outputs, ongoing per-token cost, rate limits, and outbound data egress that violates strict air-gapped or privacy policies.
+---
 
-### 2. Enterprise SaaS Analytics & Workflow Suites
-- **Strengths:** Managed dashboards, SSO/RBAC, team-wide historical reporting, and native Slack/Jira connectors.
-- **Limitations:** Subscription cost, cloud telemetry requirements, slow customization, and limited suitability as lightweight pre-commit or MCP gates.
+## 2. Key Research Findings
 
-### 3. Heavyweight Python ML / Data-Science Stacks
-- **Strengths:** Rich ecosystem for neural embeddings, statistical modeling, and distributed compute (`ray-project/ray`).
-- **Limitations:** Large dependency trees, slow cold-start in CI runners, and operational complexity disproportionate to focused deterministic checks.
+1. **Robert Paine's keystone-species concept (1966) models disproportionate systemic collapse.** Removing a low-footprint node with high trophic leverage causes far greater downstream disruption than removing a larger, weakly coupled node—the exact metric `trophic_scan()` computes.
+   - Source: https://en.wikipedia.org/wiki/Keystone_species
+2. **Granovetter's weak ties (1973) and Burt's structural holes (1992) quantify brokerage fragility.** Cross-team links often rest on a small number of weak ties whose loss fragments organizational knowledge flow.
+   - Source: https://en.wikipedia.org/wiki/Interpersonal_ties
+3. **NetworkX provides general Python graph algorithms including centrality and structural-hole constraint.** It excels as a flexible research toolkit, though it has no built-in Ricardo delegation router, trophic-cascade keystone worker, or Stdio MCP server.
+   - Source: https://github.com/networkx/networkx
+4. **Neo4j and its Graph Data Science (GDS) library scale to billions of edges.** Best suited for persistent enterprise knowledge graphs, they require a dedicated database server and Cypher engineering overhead.
+   - Source: https://github.com/neo4j/neo4j
+5. **Ricardo's comparative advantage optimizes team throughput better than absolute-speed routing.** Assigning every task to the fastest senior generalist creates severe queueing bottlenecks (`opportunity.py`).
+   - Source: https://en.wikipedia.org/wiki/Comparative_advantage
+6. **CPM/PERT packages such as `criticalpath` identify longest-path bottlenecks in DAGs.** They complement `keystone-org` by focusing on task schedule duration rather than node-removal collapse cascades.
+   - Source: https://github.com/chrisspen/criticalpath
 
-### 4. Ad-Hoc Internal Scripts & Spreadsheets
-- **Strengths:** Fast to prototype for a single team or one-off analysis.
-- **Limitations:** Undocumented edge cases, no shared typed contract, fragile error handling, and no standard MCP/CLI interface for agentic reuse.
+---
 
-### 5. Plugin Microkernels (`pytest-dev/pluggy` Pattern)
-- **Strengths:** Clean separation between core hooks and domain extensions ([pytest-dev/pluggy](https://github.com/pytest-dev/pluggy)).
-- **Limitations:** Provides extension plumbing rather than ready-to-run domain engines.
+## 3. Competitor Profiles
 
-## Competitive Comparison Matrix
+### 3.1 NetworkX (`networkx/networkx`)
 
-| Dimension | `keystone-org` | Cloud LLM Prompts | Enterprise SaaS | Ad-Hoc Scripts | Heavy ML Stack | Plugin Microkernel |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Determinism** | Exact (100%) | Low (stochastic) | High | Medium | Medium | N/A (framework) |
-| **Zero-Egress / Local-First** | Yes | No (API egress) | No (cloud) | Yes | Usually | Yes |
-| **Runtime Dependencies** | Minimal / Zero | SDK + Network | Hosted | Varies | Heavy | Minimal |
-| **CI/CD Exit-Code Gate** | Native | Fragile | Webhook/API | Manual | Slow | Via plugins |
-| **Stdio MCP Tooling** | Native | External wrapper | Rare | None | Custom | Custom |
-| **Cold-Start Speed** | Instant (`<10 ms`) | Network-bound | N/A | Fast | Slow | Fast |
-| **Maintenance Burden** | Low | Prompt drift | Vendor lock-in | High | High | Low |
-| **Air-Gapped Ready** | Yes | No | No | Yes | Partial | Yes |
+- **Architecture:** Pure-Python general-purpose graph theory library with hundreds of algorithms.
+- **Strengths:** Broad academic adoption, clean API, built-in `betweenness_centrality` and Burt constraint.
+- **Gaps vs `keystone-org`:** General primitives only; no turnkey trophic-cascade Rust worker, Ricardo delegation router, axiomatic checker, or MCP server.
+- **Source:** https://github.com/networkx/networkx
 
-## When to Choose Competitors Instead
+### 3.2 Neo4j (`neo4j/neo4j`)
 
-- Choose **Cloud LLM APIs** when you need open-ended prose generation, creative synthesis, or fuzzy classification over unconstrained natural language where determinism is not required.
-- Choose **Enterprise SaaS suites** when your primary need is cross-org dashboards, SSO/RBAC governance, or managed integrations with external ticketing/HR systems.
-- Choose **Heavy ML / distributed compute stacks** (e.g., [ray-project/ray](https://github.com/ray-project/ray)) when operating on multi-gigabyte corpora or training custom neural models.
-- Choose **Ad-hoc scripts** only for disposable one-off explorations that will never enter CI/CD or be called by an automated agent.
+- **Architecture:** JVM-based property graph database with Cypher query language and GDS algorithm suite.
+- **Strengths:** Scales to massive persistent enterprise graphs with ACID transactions and visualization tools.
+- **Gaps vs `keystone-org`:** Requires a running server cluster; heavy overhead for local in-memory org/service topology checks.
+- **Source:** https://github.com/neo4j/neo4j
 
-## Verified Primary Sources
+### 3.3 `criticalpath` (`chrisspen/criticalpath`)
 
-1. `astral-sh/uv` — https://github.com/astral-sh/uv
-2. `astral-sh/ruff` — https://github.com/astral-sh/ruff
-3. `PyO3/pyo3` — https://github.com/PyO3/pyo3
-4. `pydantic/pydantic-core` — https://github.com/pydantic/pydantic-core
-5. `modelcontextprotocol/python-sdk` — https://github.com/modelcontextprotocol/python-sdk
-6. `FastMCP` — https://gofastmcp.com/
-7. `langchain-ai/langgraph` — https://github.com/langchain-ai/langgraph
-8. `ray-project/ray` — https://github.com/ray-project/ray
-9. `pytest-dev/pluggy` — https://github.com/pytest-dev/pluggy
-10. `standard-readme/standard-readme` — https://github.com/standard-readme/standard-readme
-11. `badges/shields` — https://github.com/badges/shields
+- **Architecture:** Lightweight Python library for Critical Path Method (CPM) task scheduling.
+- **Strengths:** Computes longest-path durations and slack across task DAGs.
+- **Gaps vs `keystone-org`:** Schedule-focused only; no keystone removal simulation, weak-tie brokerage, or policy axioms.
+- **Source:** https://github.com/chrisspen/criticalpath
 
-## Evaluation & Adoption Rubric
+### 3.4 Team Topologies Community Materials
 
-| Criterion | Question to Ask Before Adopting `keystone-org` | Expected Outcome |
+- **Architecture:** Qualitative organizational-design templates (stream-aligned, enabling, complicated-subsystem, platform).
+- **Strengths:** Widely shared vocabulary for reducing cognitive load and improving fast flow.
+- **Gaps vs `keystone-org`:** Qualitative templates rather than an automated graph simulator or MCP tool.
+- **Source:** https://github.com/TeamTopologies/Team-Topologies-Community-Materials
+
+---
+
+## 4. Multi-Dimensional Comparison Matrix
+
+| Dimension | `keystone-org` | `NetworkX` | `Neo4j` | `criticalpath` | `Team Topologies` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Trophic-cascade keystone scan** | Yes (Safe Rust) | Custom | Custom Cypher | No | Qualitative |
+| **Weak-tie & structural-hole** | Built-in | Constraint | GDS library | No | Qualitative |
+| **Ricardo opportunity-cost alloc** | Built-in | No | No | No | No |
+| **Axiomatic org policy checks** | Built-in | No | Custom | No | Manual |
+| **Billion-edge persistence** | No (in-memory) | No | Built-in | No | No |
+| **CPM / task-schedule slack** | No | `dag_longest_path` | Custom | Built-in | No |
+| **Stdio MCP server (`8KB`)** | 6 tools | No | No | No | No |
+| **Runtime dependencies** | `0` (stdlib) | Pure Python | JVM server | Pure Python | Templates |
+| **100% local zero-egress** | Yes | Yes | Self-hosted | Yes | N/A |
+
+---
+
+## 5. When Competitors Are Strictly Superior
+
+- Choose **NetworkX** when building custom exploratory graph algorithms in Python/Jupyter beyond keystone/delegation workflows.
+- Choose **Neo4j** when persisting and querying billion-edge enterprise graphs with ACID transactions and Cypher.
+- Choose **`criticalpath`** when computing classic CPM project-schedule slack and critical paths over task durations.
+- Choose **Team Topologies** when facilitating human leadership workshops on team archetypes and interaction modes.
+
+---
+
+## 6. Hybrid Organizational-Resilience Workflow
+
+1. Export team, maintainer, or service dependency topologies as JSON.
+2. Run **`keystone-org`** (`keystone`, `bridges`, `delegate`, `axioms`) locally or via `keystone-org-mcp` to locate single points of failure and bottlenecked senior talent.
+3. Combine findings with **Team Topologies** redesign workshops or persist massive graphs in **Neo4j**.
+
+---
+
+## 7. Verification & Benchmark Posture
+
+`keystone-org` publishes no fabricated competitor benchmarks. Local checks verify trophic-cascade collapse ratios, weak-tie brokerage, delegation entropy gain, and Safe Rust parity with pure-Python fallback.
+
+---
+
+## 8. Verified Primary Sources
+
+- https://en.wikipedia.org/wiki/Keystone_species
+- https://en.wikipedia.org/wiki/Interpersonal_ties
+- https://github.com/networkx/networkx
+- https://github.com/neo4j/neo4j
+- https://en.wikipedia.org/wiki/Comparative_advantage
+- https://github.com/chrisspen/criticalpath
+- https://github.com/TeamTopologies/Team-Topologies-Community-Materials
+
+---
+
+## 9. Maintenance & Re-Evaluation Triggers
+
+- Re-evaluate `bridges.py` and `delegate.py` weighting as organizations adopt AI-agent hybrid team topologies.
+- Keep honest boundary notes distinguishing `keystone-org` from `code-graph` (AST indexing) and `roster-engine` (shift scheduling).
+
+---
+
+## 10. Quick Subcommand Reference
+
+| Subcommand | Module | Key Output |
 | :--- | :--- | :--- |
-| **Determinism** | Does this check run in CI or automated agent loops? | Same input always produces identical output |
-| **Data Privacy** | Can payloads leave the local workstation or VPC? | No — zero egress required |
-| **Latency Budget** | Is sub-second feedback required on every PR/commit? | Yes — lightweight local execution |
-| **Agent Integration** | Do coding agents need structured JSON-RPC tool access? | Yes — native Stdio MCP server |
-| **Maintainability** | Does the team want minimal runtime dependencies? | Yes — zero/minimal dependency footprint |
-
-## Migration Path from Alternatives
-
-1. **Baseline Run:** Invoke `keystone-org` locally alongside your existing script or checklist and compare findings.
-2. **Warn-Only CI Gate:** Add `keystone-org` as a non-blocking step in GitHub Actions to measure signal-to-noise ratio.
-3. **Enforcing Gate:** Flip to blocking exit codes once baseline rules and thresholds match team conventions.
-4. **MCP Integration:** Register `keystone-org-mcp` in your local agent configuration so assistants validate inputs before opening PRs.
-
-## Methodology Note
-
-Competitive comparisons reflect publicly documented capabilities and architectural patterns verified during Stage 1 portfolio research (`2024–2026`). Star counts, licenses, and repository links are subject to upstream evolution. Always re-verify upstream releases before making long-term procurement decisions.
+| `keystone-org keystone` | `engine.py` | Keystone nodes & collapse ratio |
+| `keystone-org bridges` | `bridges.py` | Weak-tie & structural-hole risks |
+| `keystone-org delegate` | `delegate.py` | Entropy-gain delegation plan |
+| `keystone-org axioms` | `axioms.py` | Policy consistency pass/fail |

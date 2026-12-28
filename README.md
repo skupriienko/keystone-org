@@ -18,7 +18,7 @@ cargo build --release --manifest-path rust/Cargo.toml
 
 ## Quickstart
 
-Deterministic `keystone-org` workflows and examples for **Quickstart** are documented below.
+Run `keystone-org` via the Python SDK, CLI, or MCP server.
 
 ### Python SDK
 
@@ -50,12 +50,13 @@ Run `keystone-org-mcp` over Stdio JSON-RPC 2.0 (`MAX_MCP_CHARS=8000`) to expose 
 
 ## Competitive Comparison Matrix
 
-| Capability | `keystone-org` | Org Charts / HRIS | Graph DBs (Neo4j) |
-| :--- | :--- | :--- | :--- |
-| Trophic-cascade keystone scan | Yes (Pure Safe Rust) | No | Custom Cypher |
-| Weak-tie & structural-hole brokerage | Yes | No | Heavy setup |
-| Ricardo opportunity-cost delegation | Yes | No | No |
-| Zero-dependency in-memory MCP | Yes (`keystone-org-mcp`) | No | Server required |
+| Capability | `keystone-org` | `NetworkX` | `Neo4j` | `Team Topologies` | `criticalpath` |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| Trophic-cascade keystone scan | Yes (Pure Safe Rust) | Custom | Custom Cypher | Qualitative | No |
+| Weak-tie & structural-hole brokerage | Yes (`bridges.py`) | Built-in constraint | GDS library | Qualitative | No |
+| Ricardo opportunity-cost delegation | Yes (`opportunity.py`) | No | No | No | No |
+| Axiomatic org policy checks | Yes (`axioms.py`) | No | Custom | Manual | No |
+| Zero-dependency in-memory MCP | Yes (`keystone-org-mcp`) | Library only | Server required | Templates | Library only |
 
 See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
